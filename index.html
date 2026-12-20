@@ -94,11 +94,11 @@ const SCRIPTS = {
     ['happy', 'Zzz… Glitzer… auf allem… auch auf mir… steht mir… zzz'],
   ],
   pixelbox: [
-    ['uni', 'Henning? Bist du wach? Warum bist du auf einmal so eckig?'],
-    ['uni', 'Ach so! Das ist gar nicht Henning. Das ist eine Box, und jedes einzelne Pixel darauf ist von Hand gemalt!'],
+    ['uni', 'Henning? Bist du wach? Warum bist du auf einmal so klein und rund?'],
+    ['uni', 'Ach so! Das ist gar nicht Henning. Das ist eine Dose, und jedes einzelne Pixel darauf ist von Hand gemalt!'],
     ['uni', 'Das hat bestimmt ewig gedauert. So viel Mühe! Danke, das ist das schönste Porträt, das er je hatte.'],
-    ['smug', 'Zzz… endlich… ein Denkmal… in angemessener Größe… zzz'],
-    ['happy', 'Zzz… und sie haben… meine gute Seite erwischt… alle sechs… zzz'],
+    ['smug', 'Zzz… endlich… ein Denkmal… für mich… zzz'],
+    ['happy', 'Zzz… und sie haben… meine gute Seite erwischt… rundherum… zzz'],
   ],
   ticket: [
     ['uni', 'Ein Konzertticket fürs Lumpenpack! Das wird ein Abend!'],
@@ -231,16 +231,8 @@ function drawHead() {
 drawHead();
 setInterval(() => { blink = true; drawHead(); setTimeout(() => { blink = false; drawHead(); }, 140); }, 3300);
 
-// Pixel-Box: Hennings Kopf von Hand aufgemalt, auf Türkis wie die Vorlage
-function makeBox() {
-  const c = Object.assign(document.createElement('canvas'), { width: 28, height: 38 }), g = c.getContext('2d');
-  const R = (x, y, w, h, col) => { g.fillStyle = COL[col] || col; g.fillRect(x, y, w, h); };
-  R(0, 4, 24, 34, 'k'); R(4, 0, 24, 34, 'k');                       // Umriss Würfel
-  for (let i = 0; i < 4; i++) { R(4 - i, i + 1, 21, 1, '#8ef0ea'); R(24 + (3 - i), 4 - i, 1, 31, '#2ab0aa'); }  // Deckel + Seite
-  R(1, 5, 22, 32, 'c');                                             // Vorderseite
-  g.drawImage(headCv, 2, 6);
-  return c;
-}
+// Pixel-Box: runde Keksdose, Hennings Kopf (halbe Größe, Augen offen) von Hand aufgemalt, auf Türkis wie die Vorlage
+const DOSE = ['.......kkkkkk.......', '...kkkkLLLLLLkkkk...', '.kkLLLLLLLLLLLLLLkk.', 'kLLLLLLLLLLLLLLLLLLk', 'kLLLLLLLLLLLLLLLLLLk', 'kDDLLLLLLLLLLLLLLDDk', 'kccDDDDDDDDDDDDDDcDk', 'kccccccc1221ccccccDk', 'kcccccc121211cccccDk', 'kccccc22212142ccccDk', 'kccccc213455541cccDk', 'kcccc1245555562cccDk', 'kcccc2455655552cccDk', 'kcccc2411151162cccDk', 'kcccc4173557368cccDk', 'kcccc4455465568cccDk', 'kccccc455465568cccDk', 'kccccc855554558cccDk', 'kccccc85588855ccccDk', 'kccccc81999918ccccDk', 'kcccccc1118518ccccDk', '.kkcccccccccccccDkk.', '...kkkkkkkkkkkkkk...'];
 
 // ───────── RAUM ─────────
 const MAP_W = 240, MAP_H = 176, VIEW_W = 160, VIEW_H = 128;
@@ -250,7 +242,7 @@ const START = { x: 120, y: 110 };
 const THINGS = [
   { id: 'spardose', x: 148, y: 64, img: 'spardose', gift: true, solid: true },
   { id: 'sticker', x: 44, y: 110, img: 'sticker', gift: true },
-  { id: 'pixelbox', x: 12, y: 132, img: 'box', gift: true, solid: true },
+  { id: 'pixelbox', x: 16, y: 140, img: 'box', gift: true, solid: true },
   { id: 'ticket', x: 90, y: 52, img: 'ticket', gift: true },
   { id: 'voyager', x: 210, y: 154, img: 'voyager', gift: true, solid: true },
   { id: 'umlage', x: 202, y: 72, img: 'umlage', gift: true },
@@ -261,7 +253,7 @@ const THINGS = [
   { id: 'fenster', x: 168, y: 8, w: 32, h: 26 },
   { id: 'ballons', x: 74, y: 20, w: 26, h: 24 },
 ];
-IMG.box = makeBox();
+IMG.box = sprite(DOSE, { ...PAL, L: '#8ef0ea', D: '#2ab0aa' });
 for (const t of THINGS) if (t.img) { t.w = IMG[t.img].width; t.h = IMG[t.img].height; }
 const GIFTS = THINGS.filter(t => t.gift);
 const HEAD_POS = { x: 30, y: 18 };
