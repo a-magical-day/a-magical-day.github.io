@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#181030">
-<title>A Magical Day</title>
-<meta property="og:title" content="A Magical Day">
-<meta property="og:description" content="Folge dem Einhorn zur Party">
+<title>A Magical Day – Danke!</title>
+<meta property="og:title" content="A Magical Day – Danke!">
+<meta property="og:description" content="Das Einhorn räumt nach der Party auf und sagt Danke">
 <meta property="og:image" content="https://a-magical-day.github.io/vorschau2.png">
 <meta property="og:image:width" content="824">
 <meta property="og:image:height" content="824">
@@ -14,431 +14,183 @@
 <meta property="og:type" content="website">
 <style>
 @font-face{font-family:PS2P;src:url(PressStart2P.ttf);font-display:block}
-/* --px = ein Game-Boy-Pixel; der Bildschirm ist immer 160 davon breit */
-:root{--px:calc(min(100vw,60dvh)/160);--ink:#181030;--paper:#f8f8e8}
+/* --px = ein Game-Boy-Pixel; Bildschirm 160 breit, alles zusammen rund 262 hoch */
+:root{--px:min(100vw/160,100dvh/262);--ink:#181030;--paper:#f8f8e8}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
 body{background:var(--ink);color:var(--ink);font:calc(var(--px)*6)/1.5 PS2P,monospace;
   display:flex;justify-content:center;overflow:hidden;
-  -webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #game{width:calc(var(--px)*160);height:100dvh;display:flex;flex-direction:column;background:var(--paper);
   padding-bottom:env(safe-area-inset-bottom)}
-
-#scene{flex:1;min-height:calc(var(--px)*100);position:relative;overflow:hidden;display:grid;place-items:center;
-  image-rendering:pixelated;border-bottom:calc(var(--px)*2) solid var(--ink);
-  background:repeating-conic-gradient(#4ae4de 0 25%,#3ed6d0 0 50%) 0 0/calc(var(--px)*16) calc(var(--px)*16);
-  animation:scroll 2s steps(8) infinite}
-/* Szenenwechsel in groben Stufen wie auf dem Game Boy: rosa Grund blendet ein, Einhorn rutscht, Kopf faellt von oben rein */
-#scene::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .6s steps(6);
-  background:repeating-conic-gradient(#f4bbd0 0 25%,#f7c9da 0 50%) 0 0/calc(var(--px)*16) calc(var(--px)*16)}
-#scene.uni::before,#scene.bier::before{opacity:1}
-#uni{position:absolute;inset:0;margin:auto;width:calc(var(--px)*108);height:calc(var(--px)*102);image-rendering:pixelated;
-  translate:-160% 0;transition:translate .6s steps(10)}
-#scene.uni #uni,#scene.bier #uni{translate:0 0}
-/* Titelbild: Einhorn tanzt ueber den Regenbogen hin und her (transform = Weg + Blickrichtung, translate = Huepfer) */
-#bow{position:absolute;left:0;bottom:0;width:100%;image-rendering:pixelated;display:none}
-#title:not([hidden])~#bow{display:block}
-#title:not([hidden])~#uni{margin-bottom:calc(var(--px)*40);animation:dance 5s linear infinite,hop .3s steps(2) infinite alternate}
-@keyframes hop{to{translate:0 calc(var(--px)*-5)}}
-@keyframes dance{
-  0%{transform:translate(calc(var(--px)*-26),calc(var(--px)*2)) scaleX(-1)}
-  12.5%{transform:translate(calc(var(--px)*-13),calc(var(--px)*1)) scaleX(-1)}
-  25%{transform:translate(0,0) scaleX(-1)}
-  37.5%{transform:translate(calc(var(--px)*13),calc(var(--px)*1)) scaleX(-1)}
-  49.9%{transform:translate(calc(var(--px)*26),calc(var(--px)*2)) scaleX(-1)}
-  50%{transform:translate(calc(var(--px)*26),calc(var(--px)*2))}
-  62.5%{transform:translate(calc(var(--px)*13),calc(var(--px)*1))}
-  75%{transform:translate(0,0)}
-  87.5%{transform:translate(calc(var(--px)*-13),calc(var(--px)*1))}
-  100%{transform:translate(calc(var(--px)*-26),calc(var(--px)*2))}
-}
-#scene.bier #uni{margin-left:calc(var(--px)*2)}
-#scene.uni #head{translate:0 -260%}
-@keyframes scroll{to{background-position:calc(var(--px)*16) calc(var(--px)*16)}}
-#head{position:relative;width:calc(var(--px)*60);height:calc(var(--px)*93);image-rendering:pixelated;animation:bob 1.6s steps(4) infinite alternate;
-  translate:0 0;transition:translate .6s steps(10)}
-#scene.bier #head{position:absolute;right:calc(var(--px)*6);bottom:calc(var(--px)*4);width:calc(var(--px)*40);height:calc(var(--px)*62)}
-@keyframes bob{from{transform:translateY(calc(var(--px)*-3))}to{transform:translateY(calc(var(--px)*3))}}
+#scene{position:relative;border-bottom:calc(var(--px)*2) solid var(--ink)}
+#room{display:block;width:100%;image-rendering:pixelated}
 #title{position:absolute;top:calc(var(--px)*8);left:0;right:0;text-align:center;color:var(--paper);
   font-size:calc(var(--px)*11);line-height:1.3;white-space:nowrap;text-shadow:calc(var(--px)*1) calc(var(--px)*1) 0 var(--ink)}
 #title small{display:block;font-size:calc(var(--px)*6);margin-top:calc(var(--px)*3)}
+#who{position:absolute;left:calc(var(--px)*6);bottom:calc(var(--px)*-5);z-index:1;background:var(--paper);
+  border:calc(var(--px)*1) solid var(--ink);padding:calc(var(--px)*1) calc(var(--px)*3);font-size:calc(var(--px)*5)}
 
-.box{font:inherit;color:inherit;text-align:left;background:var(--paper);border:calc(var(--px)*2) solid var(--ink);
+.box{background:var(--paper);border:calc(var(--px)*2) solid var(--ink);
   border-radius:calc(var(--px)*3);box-shadow:inset 0 0 0 calc(var(--px)*1) var(--paper),inset 0 0 0 calc(var(--px)*2) #a8a0c8;
   padding:calc(var(--px)*5) calc(var(--px)*6);margin:calc(var(--px)*2) calc(var(--px)*2) 0}
-#box{height:calc(var(--px)*68);position:relative;display:flex;align-items:flex-start;width:calc(100% - var(--px)*4);
-  hyphens:auto;overflow-wrap:break-word;overflow:hidden}
+#box{height:calc(var(--px)*68);position:relative;flex-shrink:0;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;overflow:hidden;cursor:pointer}
 #rest{visibility:hidden}
 #more{position:absolute;right:calc(var(--px)*5);bottom:calc(var(--px)*3);animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
 
-#choices{min-height:calc(var(--px)*82);display:flex;flex-direction:column;padding-bottom:calc(var(--px)*2)}
-#choices button{cursor:pointer}
-#choices button:active,#choices button:focus-visible{background:var(--ink);color:var(--paper);outline:0}
-#choices.grid{display:grid;grid-template-columns:repeat(7,1fr);align-content:start}
-#choices.grid button{text-align:center;padding:calc(var(--px)*4) 0;margin:calc(var(--px)*1)}
+/* Steuerkreuz links, A-Knopf rechts */
+#pad{flex:1;min-height:calc(var(--px)*56);display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--px)*12)}
+#dpad{position:relative;width:calc(var(--px)*48);height:calc(var(--px)*48);touch-action:none;cursor:pointer}
+#dpad::before,#dpad::after{content:'';position:absolute;background:var(--ink);border-radius:calc(var(--px)*2)}
+#dpad::before{left:33%;width:34%;top:0;height:100%}
+#dpad::after{top:33%;height:34%;left:0;width:100%}
+#dpad i{position:absolute;z-index:1;color:var(--paper);font-style:normal;font-size:calc(var(--px)*5);line-height:1}
+#a{width:calc(var(--px)*30);height:calc(var(--px)*30);border-radius:50%;border:0;background:#ef799f;color:var(--paper);
+  font:inherit;font-size:calc(var(--px)*10);box-shadow:inset 0 calc(var(--px)*-3) 0 #b8486e;cursor:pointer;touch-action:none}
+#a:active,#a.down{translate:0 calc(var(--px)*1);box-shadow:none}
 [hidden]{display:none!important}
-/* 4. Durchlauf: nur noch ein riesiger JA-Knopf */
-#game.full #scene{display:none}
-#game.full #choices{flex:1}
-#game.full #choices button{flex:1;margin-bottom:calc(var(--px)*2);text-align:center;font-size:calc(var(--px)*56)}
-@media (prefers-reduced-motion:reduce){#head,#scene,#uni{animation:none!important}#head,#uni,#scene::before{transition:none}}
-.fast *,.fast *::before{transition:none!important}
 </style>
 </head>
 <body>
 <main id="game">
-  <div id="scene" class="uni"><!-- Startzustand = Titelbild, sonst fliegt beim Laden der Kopf raus -->
-    <div id="title" hidden>A MAGICAL DAY<small>Henning wird 33</small></div>
-    <canvas id="head" width="20" height="31" role="img" aria-label="Hennings schwebender Pixel-Kopf"></canvas>
-    <img id="bow" src="regenbogen.png" alt="">
-    <img id="uni" src="einhorn_0.png" alt="Pixel-Einhorn">
+  <div id="scene">
+    <canvas id="room" width="160" height="128" role="img" aria-label="Pixel-Raum am Morgen nach der Party, ein Einhorn läuft herum"></canvas>
+    <div id="title">A MAGICAL DAY<small>Danke!</small></div>
+    <div id="who" hidden></div>
   </div>
-  <button id="box" class="box"><span><span id="said"></span><span id="rest"></span></span><span id="more" hidden>▼</span></button>
-  <div id="choices"></div>
+  <div id="box" class="box" aria-live="polite"><span id="said"></span><span id="rest"></span><span id="more" hidden>▼</span></div>
+  <div id="pad">
+    <div id="dpad" aria-label="Steuerkreuz">
+      <i style="left:44%;top:6%">▲</i><i style="left:44%;bottom:6%">▼</i><i style="left:6%;top:44%">◀</i><i style="right:6%;top:44%">▶</i>
+    </div>
+    <button id="a" aria-label="A-Knopf">A</button>
+  </div>
 </main>
 <script>
 // ───────── HIER ANPASSEN ─────────
-const GROUP_LINK = 'https://chat.whatsapp.com/BSdqWWLHlsR942bLAjwwNF';   // WhatsApp-Gruppenlink eintragen, z.B. 'https://chat.whatsapp.com/…'
-
-const NAMES = {   // bei "Darf ich einen anderen?" wechselt das Geschlecht
-  m: ['Hector der Gutbestückte', 'Baron Rülps von Hopfen', 'Uwe der Fragwürdige', 'Sir Schluckspecht',
-      'Horst der Trinkfeste', 'Detlef der Geschmeidige', 'Rüdiger Rakete', 'Kevin der Unvermeidliche',
-      'Graf Zapf von Hahn', 'Günther der Feuchte', 'Olaf der Halbvolle', 'Lord Promille'],
-  f: ['Gisela die Unaufhaltsame', 'Brunhilde Bierschreck', 'Chantal von und zu Durst', 'Ingeborg die Gnadenlose',
-      'Mandy Mörtel', 'Dolores Donnerschluck', 'Heidrun die Standfeste', 'Prinzessin Pilsette',
-      'Gräfin Gerstensaft', 'Uschi die Unersättliche'],
+// Jede Seite: [Sprecher, Text]. Sprecher 'uni' = Einhorn, sonst ein Gesicht des Kopfes:
+// neutral, happy, smug, annoyed, surprised. Eine Seite fasst rund 110 Zeichen.
+const SCRIPTS = {
+  intro: [
+    ['uni', 'Hallihallo! Da bist du ja wieder! Erkennst du mich? Ich bin das Einhorn von der Einladung.'],
+    ['uni', 'Letztes Mal hat Henning mich unterbrochen. Aber heute schläft er. Heute darf ich ausreden!'],
+    ['uni', 'Also. Es war einmal ein kleines Einhorn, das hatte einen großen Traum: einmal eine Geschichte zu Ende erzählen.'],
+    ['uni', 'Dann kam die Party. Es gab Musik, ein riesiges Buffet und so viel Bier, dass sogar ich nicht hinterherkam.'],
+    ['uni', 'Das Einhorn tanzte bis zum Morgen. Und als es aufwachte, war alles voller Glitzer. ENDE!'],
+    ['uni', 'Ich hab es geschafft! Ganz ohne Unterbrechung! Ich bin sooo stolz auf mich.'],
+    ['uni', 'Jetzt brauche ich dich. Henning hat wunderschöne Geschenke bekommen, und die liegen hier überall herum.'],
+    ['uni', 'Hilf mir, sie zu finden! Laufen mit dem Steuerkreuz, anschauen mit A. Ich möchte mich für jedes bedanken.'],
+  ],
+  // ── die Geschenke ──
+  spardose: [
+    ['uni', 'Oh! Eine Spardose. In Einhorn-Form! Sie sieht genau aus wie ich, nur mit einem Schlitz im Rücken.'],
+    ['uni', 'Endlich ein Einhorn in diesem Haushalt, das Geld spart, statt es zu vertrinken. Danke!'],
+    ['smug', 'Zzz… gut… dann zahlt das Einhorn… seine Runden… ab jetzt selbst… zzz'],
+  ],
+  sticker: [
+    ['uni', 'Glitzersticker mit eurem Teamlogo! Die funkeln ja fast so schön wie ich.'],
+    ['uni', 'Henning klebt sie bestimmt überall hin. Glitzer geht nie wieder weg, genau wie gute Freunde. Danke!'],
+    ['happy', 'Zzz… Glitzer… auf allem… auch auf mir… steht mir… zzz'],
+  ],
+  pixelbox: [
+    ['uni', 'Henning? Bist du wach? Warum bist du auf einmal so eckig?'],
+    ['uni', 'Ach so! Das ist gar nicht Henning. Das ist eine Box, und jedes einzelne Pixel darauf ist von Hand gemalt!'],
+    ['uni', 'Das hat bestimmt ewig gedauert. So viel Mühe! Danke, das ist das schönste Porträt, das er je hatte.'],
+    ['smug', 'Zzz… endlich… ein Denkmal… in angemessener Größe… zzz'],
+    ['happy', 'Zzz… und sie haben… meine gute Seite erwischt… alle sechs… zzz'],
+  ],
+  ticket: [
+    ['uni', 'Ein Konzertticket fürs Lumpenpack! Das wird ein Abend!'],
+    ['uni', 'Danke! Ich hoffe, ich darf mit. Ich kann ganz leise hüpfen. Und ganz laut mitsingen.'],
+    ['smug', 'Zzz… ich singe… jedes Lied mit… auch die… die ich nicht kenne… zzz'],
+  ],
+  voyager: [
+    ['uni', 'Ein Bausatz von Revell: die U.S.S. Voyager! Hunderte kleine Teile, Kleber und eine dicke Anleitung.'],
+    ['uni', 'Danke! Die Voyager brauchte sieben Jahre bis nach Hause. Henning braucht für den Bausatz bestimmt länger.'],
+    ['smug', 'Zzz… Anleitung… brauch ich nicht… ich bin… der Captain… zzz'],
+    ['uni', 'Er braucht die Anleitung.'],
+  ],
+  umlage: [
+    ['uni', 'Und hier: die Party-Kasse! So viele von euch haben etwas für die Umlage dazugegeben.'],
+    ['uni', 'Damit waren Bier, Essen und Glitzer bezahlt. Ohne euch wäre die Party nur halb so magisch gewesen. Danke!'],
+    ['smug', 'Zzz… also war es… eure Party… dann räumt ihr… auch auf… zzz'],
+  ],
+  buffet: [
+    ['uni', 'Das Buffet! Oder das, was davon übrig ist. Also ein Krümel.'],
+    ['uni', 'Ihr habt so viel Leckeres mitgebracht. Alles ist weg, und das ist das größte Lob. Danke!'],
+    ['happy', 'Zzz… ich hatte… von allem… nur ein bisschen… dreimal… zzz'],
+  ],
+  // ── Sonstiges im Raum ──
+  schon: [
+    ['uni', 'Hier habe ich mich schon bedankt. Aber doppelt hält besser: DANKE!'],
+  ],
+  kopf: [
+    ['uni', 'Pssst! Er schläft. Zum ersten Mal seit Tagen sagt er nichts. Herrlich, oder?'],
+    ['smug', 'Zzz… ich höre… alles… zzz'],
+    ['uni', 'Er hört gar nichts. Komm, wir suchen weiter.'],
+  ],
+  fenster: [
+    ['uni', 'Draußen ist es schon hell. Viel zu hell. Wer hat das so eingestellt?'],
+  ],
+  flaschen: [
+    ['uni', 'Leere Flaschen. Ich war das nicht. Also nicht alle.'],
+    ['uni', 'Na gut, die meisten.'],
+  ],
+  ballons: [
+    ['uni', 'Luftballons! Einer ist schon ganz schrumpelig. Der hat wohl zu viel gefeiert.'],
+  ],
+  // ── Schluss: erst im Raum, dann im Bier-Bild ──
+  finale: [
+    ['uni', 'Das waren alle! Sieben Geschenke, eins schöner als das andere.'],
+    ['surprised', 'Hm? Was ist hier los? Wer hat das Einhorn ausreden lassen?'],
+    ['uni', 'Du hast geschlafen! Und ich habe mich schon bei allen bedankt. Ganz allein!'],
+    ['annoyed', 'Ohne mich? Das ist mein Text. Ich hatte ihn mir sogar zurechtgelegt.'],
+    ['neutral', 'Na gut. Dann eben kurz. Erzählt es nicht weiter, ich habe einen Ruf.'],
+  ],
+  danke: [
+    ['happy', 'Danke. Für die Geschenke, für die ganze Mühe und dafür, dass ihr da wart. Es war ein magischer Tag.'],
+    ['smug', 'Das Einhorn hat sich jetzt ein Bier verdient. Das vierte. Zum Frühstück.'],
+    ['happy', 'Bis zum nächsten Mal. Dann werde ich 34, sehe aber keinen Tag älter aus.'],
+  ],
 };
 
-// Jeder Knoten: pages = [[Gesicht, Text], …]  (ein Text = eine Textbox-Seite, max. ~115 Zeichen)
-// Gesichter: neutral, happy, smug, annoyed, surprised.   {name} = Zufallsname, {typed} = getippte Buchstaben
-// scene: 'uni' = das Einhorn spricht allein, 'bier' = Einhorn trinkt, Kopf klein daneben
-// again = Ersatz-Seiten beim 2. Durchlauf (kürzer, flapsiger), third = beim 3. Durchlauf.
-// Beim 3. Mal geht es nach dem Einhorn direkt zum Knoten 'third', ab dem 4. Mal gibt es nur noch den Knoten 'ja'.
-// Danach entweder choices = [[Antwort, Zielknoten], …]  oder  next = Zielknoten  oder  input = Zielknoten (Namens-Eingabe)
-// once: true = Antworten, deren Zielknoten in diesem Durchlauf schon besucht wurde, werden ausgeblendet (Fragerunde)
-const STORY = {
-  title: { scene: 'uni', title: true, pages: [], choices: [['▶ START', 'hello']] },
-  ja: { full: true, pages: [], choices: [['JA', GROUP_LINK || 'nolink']] },
-
-  hello: {
-    scene: 'uni',
-    pages: [
-      ['neutral', 'Hallihallo! Da bist du ja! Willkommen bei A MAGICAL DAY!'],
-      ['neutral', 'Ich bin das Einhorn von der Einladung. Ich darf dir heute alles über Hennings Geburtstag erzählen!'],
-      ['neutral', 'Ich habe extra geübt. Also: Es war einmal ein kleines Einhorn, das hatte einen großen Tr'],
-    ],
-    again: [
-      ['neutral', 'Hallihallo! Du schon wieder! Diesmal komme ich bestimmt bis zum En'],
-    ],
-    third: [
-      ['neutral', 'Halli'],
-    ],
-    next: 'intro',
-  },
-  third: {
-    pages: [
-      ['surprised', 'Zum dritten Mal? Ich bin gut. Aber so gut?'],
-      ['smug', 'Ich fühle mich geschmeichelt. Neues habe ich trotzdem nicht, selbst ich bin irgendwann auserzählt.'],
-      ['neutral', 'Kurzfassung: Freitag, 18.12., 18 Uhr, Beim Rauhen Hause 45. Ich, du, Getränke.'],
-      ['happy', 'Und hier ist der Knopf. Du weißt, was zu tun ist.'],
-    ],
-    choices: [['▶ Ab in die Gruppe!', GROUP_LINK || 'nolink'], ['Nochmal von vorn', 'title']],
-  },
-  intro: {
-    pages: [
-      ['annoyed', 'Danke, Einhorn. Das genügt. Den Rest erzähle ich lieber selbst.'],
-      ['neutral', 'Es meint es gut. Aber in seiner Geschichte komme ich erst in Kapitel drei vor. Das geht nicht.'],
-      ['smug', 'Ich bin Henning. Genauer gesagt: sein Kopf. Also das Wesentliche.'],
-      ['happy', 'Und du bist mein Gast. Glückwunsch! Du darfst jetzt auch etwas sagen.'],
-    ],
-    again: [
-      ['annoyed', 'Nein, Einhorn. Auch beim zweiten Mal nicht.'],
-      ['surprised', 'Und du bist wieder da! Etwas vergessen, oder vermisst du mich schon?'],
-      ['smug', 'Beides verständlich. Ich fasse mich diesmal kürzer. Sag was.'],
-    ],
-    choices: [['Hallo Henning!', 'hi'], ['Warum bist du nur ein Kopf?', 'kopf'], ['Wo ist das Einhorn hin?', 'horn']],
-  },
-  hi: {
-    pages: [
-      ['happy', 'Hallo! Zwei Wörter, beide richtig. Ein starker Einstieg.'],
-      ['smug', 'Steigern kannst du dich später. Ich habe auch nicht als Meisterwerk angefangen.'],
-      ['neutral', 'Doch. Eigentlich schon. Aber es klang bescheidener.'],
-    ],
-    again: [
-      ['happy', 'Hallo! Kurz und richtig. So kann es weitergehen.'],
-    ],
-    next: 'nameAsk',
-  },
-  kopf: {
-    pages: [
-      ['surprised', '„Nur“?'],
-      ['smug', 'Ich bin der Teil, der denkt, redet und gut aussieht. Der Rest von mir trägt bloß Hosen.'],
-      ['neutral', 'Der steht gerade im Getränkemarkt. Einer muss ja schleppen.'],
-    ],
-    again: [
-      ['smug', 'Weil der Kopf reicht. Der Rest trägt bloß Hosen.'],
-    ],
-    next: 'nameAsk',
-  },
-  horn: {
-    pages: [
-      ['annoyed', 'Du stehst vor mir und fragst nach dem Einhorn. Das merke ich mir.'],
-      ['neutral', 'Keine Sorge, es ist versorgt. Ich habe es an die Bar geschickt, da unterbricht es niemanden.'],
-      ['smug', 'Du siehst es später wieder. Bis dahin hast du mich. Ein guter Tausch.'],
-    ],
-    again: [
-      ['neutral', 'Wieder an der Bar. Du hast es doch vorhin dort gesehen.'],
-    ],
-    next: 'nameAsk',
-  },
-  nameAsk: {
-    pages: [
-      ['neutral', 'Genug von mir. Ein seltener Satz, also genieß ihn.'],
-      ['neutral', 'Den Link haben viele bekommen. Mit wem rede ich hier eigentlich?'],
-      ['smug', 'Tipp deinen Namen ein. Ganz in Ruhe. Ich habe Zeit.'],
-    ],
-    again: [
-      ['neutral', 'Dein Name, bitte. Tipp ruhig. Diesmal lasse ich dich ausreden.'],
-    ],
-    input: 'nameCut',
-  },
-  nameCut: {
-    pages: [
-      ['annoyed', '„{typed}…“ Halt. Ich habe mich verschätzt. So viel Zeit habe ich doch nicht.'],
-      ['neutral', 'Zwei Buchstaben, und ich bin spürbar gealtert. Passt zum Anlass, muss aber nicht sein.'],
-      ['smug', 'Ich suche dir selbst einen Namen aus. Dafür habe ich ein Händchen. Bildlich gesprochen.'],
-      ['happy', 'Du bist ab jetzt: {name}!'],
-      ['smug', 'Sitzt wie angegossen. Na, was sagst du?'],
-    ],
-    again: [
-      ['annoyed', '„{typed}…“ Nein. Doch nicht.'],
-      ['neutral', 'Ich hatte es wirklich vor. Aber du tippst wie beim ersten Mal. Du heißt heute:'],
-      ['happy', '{name}!'],
-      ['smug', 'Sitzt. Ich bin einfach gut darin. Na?'],
-    ],
-    choices: [['Das ist nicht mein Name!', 'nameNo'], ['Gefällt mir.', 'nameYes'], ['Darf ich einen anderen?', 'nameNew']],
-  },
-  nameNo: {
-    pages: [
-      ['smug', 'Noch nicht. Aber ich habe ihn schon laut gesagt, und ich nehme nie etwas zurück.'],
-      ['neutral', 'Den alten darfst du behalten. Für zu Hause.'],
-    ],
-    again: [
-      ['smug', 'Doch. Seit eben.'],
-    ],
-    next: 'party',
-  },
-  nameYes: {
-    pages: [
-      ['happy', 'Natürlich gefällt er dir. Er ist von mir.'],
-      ['smug', 'Guter Geschmack. Zwar meiner, aber du hast ihn sofort erkannt.'],
-    ],
-    again: [
-      ['happy', 'Ich weiß. Mir auch.'],
-    ],
-    next: 'party',
-  },
-  nameNew: {
-    reroll: true,
-    pages: [
-      ['neutral', 'Wählerisch. Na gut, einmal tausche ich um. Weil du es bist.'],
-      ['happy', 'Dann eben: {name}!'],
-      ['smug', 'Umtausch ausgeschlossen. Den trägst du jetzt mit Würde.'],
-    ],
-    again: [
-      ['neutral', 'Na gut. Umtausch.'],
-      ['happy', '{name}!'],
-      ['smug', 'Das war der letzte. Für heute.'],
-    ],
-    next: 'party',
-  },
-  party: {
-    pages: [
-      ['neutral', 'So, {name}. Jetzt zum eigentlichen Thema. Also zu mir.'],
-      ['happy', 'Ich werde 33! Das wird gefeiert, und du bist eingeladen. Nicht jeder kann das von sich sagen.'],
-      ['neutral', 'Freitag, 18.12., ab 18 Uhr. Beim Rauhen Hause 45 in Hamburg.'],
-      ['smug', 'Steht auch auf der Einladung. Aber neben einem Einhorn liest ja niemand das Kleingedruckte.'],
-      ['neutral', 'Fragen? Nur zu. Ich beantworte fast alles.'],
-    ],
-    again: [
-      ['neutral', 'Noch mal zum Mitschreiben, {name}.'],
-      ['happy', 'Ich werde 33. Daran hat sich nichts geändert.'],
-      ['neutral', 'Freitag, 18.12., ab 18 Uhr. Beim Rauhen Hause 45 in Hamburg.'],
-      ['smug', 'Fragen? Du kennst sie ja schon, aber bitte.'],
-    ],
-    choices: [['Was gibt es zu trinken?', 'drink'], ['Muss ich was mitbringen?', 'bring'], ['33? So alt schon?', 'old']],
-  },
-  drink: {
-    once: true,
-    pages: [
-      ['happy', 'Endlich die wichtigen Themen!'],
-      ['smug', 'Es gibt reichlich. Ich habe großzügig geplant und dann noch mal draufgelegt. Ich kenne ja meine Gäste.'],
-      ['neutral', 'Verdursten wird niemand. Sonst noch eine Frage?'],
-    ],
-    again: [
-      ['smug', 'Reichlich. Trotz Einhorn. Noch etwas?'],
-    ],
-    choices: [['Muss ich was mitbringen?', 'bring'], ['33? So alt schon?', 'old'], ['Nein, alles klar.', 'ask']],
-  },
-  bring: {
-    once: true,
-    pages: [
-      ['neutral', 'Durst und gute Laune. Mehr musst du nicht tragen.'],
-      ['smug', 'Für Glanz und Unterhaltung sorge ich. Das mache ich seit fast 33 Jahren, ich bin eingespielt.'],
-      ['neutral', 'Falls doch noch etwas fehlt, steht es in der WhatsApp-Gruppe. Zu der kommen wir gleich.'],
-      ['neutral', 'Noch eine Frage?'],
-    ],
-    again: [
-      ['neutral', 'Durst und gute Laune. Das war es schon. Noch etwas?'],
-    ],
-    choices: [['Was gibt es zu trinken?', 'drink'], ['33? So alt schon?', 'old'], ['Nein, alles klar.', 'ask']],
-  },
-  old: {
-    once: true,
-    pages: [
-      ['surprised', 'Alt?!'],
-      ['smug', 'Ich werde 33 und habe keine einzige Falte. Gut, ich bestehe auch nur aus ein paar Pixeln.'],
-      ['neutral', 'Außerdem altere ich nicht, ich reife. Frag den Wein, der kennt den Unterschied.'],
-      ['annoyed', 'Weitere Fragen? Gern auch freundlichere.'],
-    ],
-    again: [
-      ['smug', 'Reif, nicht alt. Und weiterhin faltenfrei. Noch etwas?'],
-    ],
-    choices: [['Was gibt es zu trinken?', 'drink'], ['Muss ich was mitbringen?', 'bring'], ['Nein, alles klar.', 'ask']],
-  },
-  ask: {
-    pages: [
-      ['neutral', 'Gut. Dann bin jetzt ich dran. Ich habe nur eine einzige Frage.'],
-      ['happy', 'Bist du dabei, {name}?'],
-    ],
-    again: [
-      ['neutral', 'Dann wieder meine eine Frage.'],
-      ['happy', 'Bist du dabei, {name}?'],
-    ],
-    choices: [['Ja, klar!', 'yes'], ['Vielleicht …', 'maybe'], ['Nein.', 'no1']],
-  },
-  maybe: {
-    pages: [
-      ['annoyed', '„Vielleicht.“ Das ist keine Antwort, das ist ein Wetterbericht.'],
-      ['neutral', 'Ich helfe dir. Es gibt da ein kurzes Wort mit J. Es tut überhaupt nicht weh.'],
-      ['happy', 'Also noch mal: Bist du dabei?'],
-    ],
-    again: [
-      ['annoyed', 'Vielleicht? Im zweiten Durchgang? Du kennst die Antwort doch längst.'],
-      ['happy', 'Bist du dabei?'],
-    ],
-    choices: [['Na gut. Ja.', 'yesForced'], ['Ich hab da schon was vor.', 'busy'], ['Nein.', 'no2']],
-  },
-  no1: {
-    pages: [
-      ['surprised', 'Nein?'],
-      ['smug', 'Mutig. Falsch, aber mutig.'],
-      ['neutral', 'Ich tue so, als hätte ich nichts gehört, und du versuchst es einfach noch mal.'],
-      ['happy', 'Bist du dabei?'],
-    ],
-    again: [
-      ['surprised', 'Nein? Im zweiten Durchgang?'],
-      ['smug', 'Du willst doch nur sehen, was ich dann sage. Bitte sehr: Bist du dabei?'],
-    ],
-    choices: [['Ja.', 'yesForced'], ['Ich hab da schon was vor.', 'busy'], ['Nein.', 'no2']],
-  },
-  busy: {
-    pages: [
-      ['neutral', 'Du hast schon etwas vor. Am 18.12. Ausgerechnet.'],
-      ['smug', 'Verschieb es. Dein Termin lässt sich nachholen. Mein 33. nicht.'],
-      ['happy', 'So. Kalender ist frei. Bist du dabei?'],
-    ],
-    again: [
-      ['smug', 'Dein Termin in Ehren. Meiner hat ein Einhorn.'],
-      ['happy', 'Bist du dabei?'],
-    ],
-    choices: [['Ja.', 'yesForced'], ['Nein!', 'no3']],
-  },
-  no2: {
-    pages: [
-      ['annoyed', 'Wieder daneben. Dabei gibt es nur eine richtige Antwort, und die hat zwei Buchstaben.'],
-      ['smug', 'Ich kann warten. Diesmal habe ich wirklich Zeit.'],
-      ['happy', 'Bist du dabei?'],
-    ],
-    again: [
-      ['annoyed', 'Immer noch daneben.'],
-      ['happy', 'Bist du dabei?'],
-    ],
-    choices: [['Ja.', 'yesForced'], ['Nein!', 'no3']],
-  },
-  no3: {
-    pages: [
-      ['surprised', 'Diese Sturheit! Respekt. Das kenne ich sonst nur von mir.'],
-      ['smug', 'Ich mache es dir leichter und räume ein paar Antworten weg. Gern geschehen.'],
-      ['happy', 'Bist du dabei?'],
-    ],
-    again: [
-      ['smug', 'Gut, dann räume ich auf. Ein Knopf muss reichen.'],
-      ['happy', 'Bist du dabei?'],
-    ],
-    choices: [['Ja.', 'yesForced']],
-  },
-  yes: {
-    pages: [
-      ['happy', 'Exzellent! Sofort und ohne Zögern. Genau deshalb bist du eingeladen.'],
-      ['smug', 'Ich hätte dich sonst überredet. So bleibt uns beiden einiges erspart.'],
-    ],
-    again: [
-      ['happy', 'Exzellent. Zweimal zugesagt, das zählt doppelt.'],
-    ],
-    next: 'unicorn',
-  },
-  yesForced: {
-    pages: [
-      ['happy', 'Fantastisch! Und ganz von allein darauf gekommen.'],
-      ['smug', 'Ich habe kaum nachgeholfen. Höchstens ein bisschen.'],
-    ],
-    again: [
-      ['happy', 'Fantastisch. Ich wusste, dass du nur spielst.'],
-    ],
-    next: 'unicorn',
-  },
-  unicorn: {
-    scene: 'bier',
-    pages: [
-      ['surprised', 'Ach, sieh an. Das Einhorn ist auch wieder da.'],
-      ['neutral', 'Während wir zwei uns unterhalten haben, war es fleißig. Es ist inzwischen beim dritten Bier.'],
-      ['smug', 'Nimm das als Richtwert für den 18.12. Mithalten musst du nicht. Versuchen schon.'],
-      ['annoyed', 'Nein, Einhorn, du erzählst jetzt nichts. Ich habe dich vorhin auch ausreden lassen.'],
-      ['smug', 'Größtenteils.'],
-    ],
-    again: [
-      ['neutral', 'Das Einhorn hat inzwischen weitergemacht. Fünftes Bier.'],
-      ['smug', 'Es steht noch. Ich bin beeindruckt, und das passiert mir selten.'],
-    ],
-    next: 'end',
-  },
-  end: {
-    pages: [
-      ['neutral', 'So, {name}. Fast geschafft. Gleich erscheint unten ein Knopf.'],
-      ['neutral', 'Der führt in die WhatsApp-Gruppe. Dort steht alles Weitere, und dort sind die anderen Gäste.'],
-      ['smug', 'Sei nett zu ihnen. Die heißen seit heute auch alle komisch.'],
-      ['happy', 'Ich freue mich auf dich. Wirklich. Erzähl es nicht weiter, ich habe einen Ruf.'],
-      ['smug', 'Da ist der Knopf. Drück ihn. Wir sehen uns am 18.!'],
-    ],
-    again: [
-      ['neutral', 'Unten kommt wieder der Knopf zur Gruppe, {name}.'],
-      ['smug', 'Diesmal drückst du ihn aber. Ich bin gut, aber kein Abendprogramm.'],
-    ],
-    choices: [['▶ Ab in die Gruppe!', GROUP_LINK || 'nolink'], ['Nochmal von vorn', 'title']],
-  },
-  nolink: {
-    pages: [
-      ['annoyed', 'Hm. Der Knopf führt noch nirgendwohin. Die Gruppe gibt es noch nicht.'],
-      ['neutral', 'Darum kümmert sich der Henning mit Körper. Er meldet sich bei dir.'],
-    ],
-    again: [
-      ['annoyed', 'Die Gruppe gibt es immer noch nicht. Ich bin unschuldig.'],
-    ],
-    choices: [['Nochmal von vorn', 'title']],
-  },
+// ───────── PIXEL-BILDER ─────────
+// Ein Buchstabe = ein Pixel, '.' = durchsichtig
+const COL = { k: '#181030', w: '#f8f8e8', W: '#ffffff', p: '#ef799f', l: '#f4bbd0', v: '#9f73ae', y: '#fbe573', o: '#e8a030',
+  b: '#9a5a2a', e: '#c88a50', g: '#3e9a4a', G: '#8ad46a', c: '#4ae4de', C: '#3a6ad0', r: '#d84848', s: '#c0b8d8', S: '#6a6080' };
+const SPR = {
+  spardose: ['...y..........', '..kyk.kkkkk...', '.kwwwkwwSSwk..', '.kwkwwppwwwwk.', 'kwwwwwwppwwwwk', 'kllwwwwwwwwwwk',
+             'kllwwwwwwwwwwk', '.kkwwwwwwwwwk.', '..kwkkkkkkwk..', '..kpk....kpk..', '..kkk....kkk..'],
+  sticker: ['.kkkkkkkkkk.', 'kwwwwwwwwwwk', 'kwwywwwpwpwk', 'kwyyywwpppwk', 'kwwywwwwpwwk', 'kwwwwwwwwwwk',
+            'kwcccwwvvvwk', 'kwcWcwwvWvwk', 'kwcccwwvvvwk', 'kwwwwwwwwwwk', '.kkkkkkkkkk.'],
+  ticket: ['kkkkkkkkkkkkkkkk', 'kyyyyyyyyyykyyyk', 'kypppppppyyyyyyk', 'kyyyyyyyyyykyppk', 'kykkkykkkyyyyppk',
+           'kyyyyyyyyyykyyyk', 'kkkkkkkkkkkkkkkk'],
+  voyager: ['kkkkkkkkkkkkkkkkkkkk', 'kCCCCCCCCCCCCCCCCCCk', 'kCWCCCCCCCCCsssscCWCk', 'kCCCCssssCCCCCsCCCCk', 'kCCsssWWsssssssCCCCk',
+            'kCCCssssssssssCCCCCk', 'kCCCCssssCCCCCsCCCCk', 'kCCWCCCCCCCCsssscCCk', 'kCCCCCCCCCCCCCCCCCWk', 'kwwwwwwwwwwwwwwwwwwk',
+            'kwrrrwkkkwkkwkkkwwwk', 'kwwwwwwwwwwwwwwwwwwk', 'kkkkkkkkkkkkkkkkkkkk'],
+  umlage: ['....GGGG....', '....GgGG....', 'kkkkGGGGkkkk', 'ksssssssssSk', 'kssssyyssssk', 'ksssskksssSk',
+           'kSSSSSSSSSSk', 'kkkkkkkkkkkk'],
+  flasche: ['.kkkkkk...', 'kbbyybbkbk', '.kkkkkk...'],
+  stehflasche: ['.k.', '.b.', 'kbk', 'bbb', 'byb', 'byb', 'bbb'],
+  hinweis: ['.kkk.', 'kwkwk', 'kwkwk', 'kwwwk', 'kwkwk', '.kkk.', '..k..'],
+  funkeln: ['.W.', 'WWW', '.W.'],
+  z: ['kkkk', '..k.', '.k..', 'kkkk'],
+  drei: ['kkk', '..k', 'kkk', '..k', 'kkk'],
+  ballon: ['.###.', '#####', '#####', '#####', '.###.', '..#..'],
 };
+function sprite(rows, swap = {}) {   // Zeichenketten -> kleines Canvas
+  const c = document.createElement('canvas'), g = c.getContext('2d');
+  c.width = Math.max(...rows.map(r => r.length)); c.height = rows.length;
+  rows.forEach((row, y) => [...row].forEach((ch, x) => {
+    const col = swap[ch] || COL[ch];
+    if (col) { g.fillStyle = col; g.fillRect(x, y, 1, 1); }
+  }));
+  return c;
+}
+const IMG = Object.fromEntries(Object.entries(SPR).map(([k, v]) => [k, sprite(v)]));
+const PNG = name => Object.assign(new Image(), { src: name + '.png' });
+const UNI = { klein: PNG('einhorn_klein'), steht: PNG('einhorn_0'), trinkt1: PNG('einhorn_1'), trinkt2: PNG('einhorn_2'), bogen: PNG('regenbogen') };
 
 // ───────── KOPF ─────────
 // 20×31 Pixel, aus talking_head.jpeg abgetastet. '0' = durchsichtig.
@@ -465,116 +217,276 @@ const MOUTHS = [[], [[25, 8, '3333']], [[26, 7, '333333'], [27, 7, '999999']]];
 const BLINK = [[15, 5, '888'], [15, 12, '888']];
 
 const $ = id => document.getElementById(id);
-const ctx = $('head').getContext('2d');
-let face = 'neutral', mouth = 0, blink = false;
+const headCv = Object.assign(document.createElement('canvas'), { width: 20, height: 31 });
+const hctx = headCv.getContext('2d');
+let face = 'neutral', mouth = 0, blink = false, asleep = true;
 
-function draw() {
+function drawHead() {
   const rows = HEAD.map(r => [...r]);
-  const patches = [...FACES[face], ...MOUTHS[mouth], ...(blink ? BLINK : [])];
+  const patches = [...FACES[face], ...MOUTHS[mouth], ...(blink || asleep ? BLINK : [])];
   for (const [r, c, px] of patches) [...px].forEach((p, i) => rows[r][c + i] = p);
-  ctx.clearRect(0, 0, 20, 31);
-  rows.forEach((row, y) => row.forEach((p, x) => { if (p != 0) { ctx.fillStyle = PAL[p]; ctx.fillRect(x, y, 1, 1); } }));
+  hctx.clearRect(0, 0, 20, 31);
+  rows.forEach((row, y) => row.forEach((p, x) => { if (p != 0) { hctx.fillStyle = PAL[p]; hctx.fillRect(x, y, 1, 1); } }));
 }
-// gluck, gluck: im Bier-Bild wechseln die beiden Trink-Posen
-setInterval(() => { if (node.scene === 'bier') $('uni').src = $('uni').src.includes('_1') ? 'einhorn_2.png' : 'einhorn_1.png'; }, 350);
-setInterval(() => { blink = true; draw(); setTimeout(() => { blink = false; draw(); }, 140); }, 3300);
+drawHead();
+setInterval(() => { blink = true; drawHead(); setTimeout(() => { blink = false; drawHead(); }, 140); }, 3300);
+
+// Pixel-Box: Hennings Kopf von Hand aufgemalt, auf Türkis wie die Vorlage
+function makeBox() {
+  const c = Object.assign(document.createElement('canvas'), { width: 28, height: 38 }), g = c.getContext('2d');
+  const R = (x, y, w, h, col) => { g.fillStyle = COL[col] || col; g.fillRect(x, y, w, h); };
+  R(0, 4, 24, 34, 'k'); R(4, 0, 24, 34, 'k');                       // Umriss Würfel
+  for (let i = 0; i < 4; i++) { R(4 - i, i + 1, 21, 1, '#8ef0ea'); R(24 + (3 - i), 4 - i, 1, 31, '#2ab0aa'); }  // Deckel + Seite
+  R(1, 5, 22, 32, 'c');                                             // Vorderseite
+  g.drawImage(headCv, 2, 6);
+  return c;
+}
+
+// ───────── RAUM ─────────
+const MAP_W = 240, MAP_H = 176, VIEW_W = 160, VIEW_H = 128;
+const WALL = 44;                       // so weit nach oben kommen die Hufe
+const START = { x: 120, y: 110 };
+// Dinge im Raum: x, y, w, h (Karte), talk = Text, gift = zählt als Geschenk, solid = man läuft nicht durch
+const THINGS = [
+  { id: 'spardose', x: 148, y: 64, img: 'spardose', gift: true, solid: true },
+  { id: 'sticker', x: 44, y: 110, img: 'sticker', gift: true },
+  { id: 'pixelbox', x: 12, y: 132, img: 'box', gift: true, solid: true },
+  { id: 'ticket', x: 90, y: 52, img: 'ticket', gift: true },
+  { id: 'voyager', x: 210, y: 154, img: 'voyager', gift: true, solid: true },
+  { id: 'umlage', x: 202, y: 72, img: 'umlage', gift: true },
+  { id: 'buffet', x: 84, y: 136, w: 64, h: 22, gift: true, solid: true },
+  { id: 'kopf', x: 12, y: 26, w: 56, h: 34, solid: true },          // Sofa mit schlafendem Kopf
+  { id: 'umlageTheke', x: 200, y: 56, w: 32, h: 62, solid: true },  // Bartheke (nur Hindernis)
+  { id: 'flaschen', x: 166, y: 120, w: 30, h: 22 },
+  { id: 'fenster', x: 168, y: 8, w: 32, h: 26 },
+  { id: 'ballons', x: 74, y: 20, w: 26, h: 24 },
+];
+IMG.box = makeBox();
+for (const t of THINGS) if (t.img) { t.w = IMG[t.img].width; t.h = IMG[t.img].height; }
+const GIFTS = THINGS.filter(t => t.gift);
+const HEAD_POS = { x: 30, y: 18 };
+
+const bg = Object.assign(document.createElement('canvas'), { width: MAP_W, height: MAP_H });
+(function drawRoom(g) {
+  const R = (x, y, w, h, col) => { g.fillStyle = COL[col] || col; g.fillRect(x, y, w, h); };
+  const P = (img, x, y) => g.drawImage(IMG[img], x, y);
+  // Holzboden mit versetzten Dielen
+  R(0, 40, MAP_W, MAP_H - 40, 'e');
+  for (let y = 40; y < MAP_H; y += 8) {
+    R(0, y, MAP_W, 1, '#a86a38');
+    for (let x = (y / 8 % 2) * 24; x < MAP_W; x += 48) R(x, y, 1, 8, '#a86a38');
+  }
+  // Konfetti (immer gleich verteilt)
+  let seed = 7; const rnd = n => (seed = seed * 16807 % 2147483647) % n;
+  for (let i = 0; i < 260; i++) R(rnd(MAP_W), 42 + rnd(MAP_H - 42), 1 + rnd(2), 1, 'pyclvG'[rnd(6)]);
+  // Wand, Fußleiste, Girlande
+  R(0, 0, MAP_W, 40, '#b8a0d8');
+  for (let x = 0; x < MAP_W; x += 8) R(x, 0, 4, 40, '#c4aee0');
+  R(0, 38, MAP_W, 3, 'k');
+  R(0, 3, MAP_W, 1, 'k');
+  for (let x = 2, i = 0; x < MAP_W; x += 10, i++) for (let r = 0; r < 4; r++) R(x + r, 4 + r, 7 - 2 * r, 1, 'pycv'[i % 4]);
+  // Banner "33"
+  R(104, 10, 32, 16, 'k'); R(105, 11, 30, 14, 'p');
+  g.drawImage(sprite(SPR.drei, { k: COL.w }), 115, 15); g.drawImage(sprite(SPR.drei, { k: COL.w }), 122, 15);
+  // Fenster mit Morgensonne
+  R(168, 8, 32, 26, 'k'); R(170, 10, 28, 22, '#a8e0f8'); R(183, 10, 2, 22, 'w'); R(170, 20, 28, 2, 'w');
+  R(190, 12, 5, 5, 'y'); R(172, 26, 9, 2, 'W');
+  // Luftballons an der Wand
+  [['p', 74, 22], ['y', 82, 18], ['c', 90, 23]].forEach(([c, x, y]) => {
+    g.drawImage(sprite(SPR.ballon, { '#': COL[c] }), x, y); R(x + 2, y + 6, 1, 14, 'S');
+  });
+  g.drawImage(sprite(SPR.ballon.slice(1), { '#': COL.v }), 96, 34);   // der schrumpelige
+  // Sofa
+  R(12, 26, 56, 34, 'k'); R(13, 27, 54, 17, 'p'); R(13, 44, 54, 12, 'l'); R(13, 56, 54, 3, '#b8486e');
+  R(13, 27, 6, 32, '#d85a88'); R(61, 27, 6, 32, '#d85a88'); R(40, 44, 1, 12, 'p');
+  // Bartheke mit Flaschen
+  R(200, 56, 32, 62, 'k'); R(201, 57, 30, 55, 'e'); R(201, 112, 30, 5, 'b');
+  for (const [x, y] of [[204, 58], [212, 59], [224, 60], [220, 92], [205, 100]]) P('stehflasche', x, y);
+  for (const [x, y] of [[222, 74], [225, 80], [204, 86]]) R(x, y, 2, 2, 'o');   // Münzen
+  // Buffet: Tischdecke, leere Teller, ein Krümel
+  R(84, 136, 64, 22, 'k'); R(85, 137, 62, 15, 'w'); R(85, 152, 62, 5, 'p');
+  for (const x of [90, 104, 118, 132]) { R(x, 141, 10, 6, 'k'); R(x + 1, 142, 8, 4, 'W'); }
+  R(108, 143, 1, 1, 'o'); R(136, 144, 2, 1, 'b');
+  // Flaschen auf dem Boden
+  for (const [x, y] of [[168, 124], [180, 130], [172, 137]]) P('flasche', x, y);
+})(bg.getContext('2d'));
+
+// ───────── SPIELZUSTAND ─────────
+const FAST = location.search.includes('fast');   // Testmodus: Text sofort komplett
+const cv = $('room'), g = cv.getContext('2d');
+g.imageSmoothingEnabled = false;   // vergrößerte Pixelbilder (Regenbogen, Kopf im Schlussbild) bleiben scharf
+const uni = { ...START, dir: -1, walk: 0 };      // x, y = Mitte der Hufe; dir -1 = schaut nach links
+const found = new Set();
+let mode = 'title', held = null;                 // held = gedrückte Richtung
+let script = null, page = 0, text = '', shown = 0, timer, after;
+
+const FEET = 10, REACH = 16;                     // halbe Hufbreite, Reichweite für A
+const hits = (a, t) => a.x < t.x + t.w && a.x + a.w > t.x && a.y < t.y + t.h && a.y + a.h > t.y;
+function blocked(x, y) {
+  const f = { x: x - FEET, y: y - 4, w: FEET * 2, h: 4 };
+  return y < WALL || y > MAP_H - 2 || f.x < 2 || f.x + f.w > MAP_W - 2 || THINGS.some(t => t.solid && hits(f, t));
+}
+function distTo(t, x, y) {
+  const dx = Math.max(t.x - x, 0, x - t.x - t.w), dy = Math.max(t.y - y, 0, y - t.y - t.h);
+  return Math.hypot(dx, dy);
+}
+function nearest(x = uni.x, y = uni.y - 3) {
+  let best = null, bd = REACH;
+  for (const t of THINGS) if (SCRIPTS[t.id]) { const d = distTo(t, x, y); if (d <= bd) { best = t; bd = d; } }
+  return best;
+}
 
 // ───────── DIALOG ─────────
-const FAST = location.search.includes('fast');   // Testmodus: Text sofort komplett, keine Uebergaenge
-document.documentElement.classList.toggle('fast', FAST);
-const pick = () => NAMES[sex][Math.random() * NAMES[sex].length | 0];
-let node, page, text, shown, timer, sex, name, typed = '';
-// Zahl der Durchlaeufe gilt nur bis zum Neuladen der Seite
-let runs = 0, level = 0;   // level = wie oft vor dem aktuellen Durchlauf schon gespielt wurde
-const seen = new Set();    // in diesem Durchlauf besuchte Knoten (fuer once)
-try { localStorage.removeItem('runs'); } catch {}   // Rest aus einer frueheren Version aufraeumen
-const pages = () => level >= 2 && node.third || level >= 1 && node.again || node.pages;
-
-function go(id) {
-  if (/^https?:/.test(id)) { location.href = id; return; }
-  if (id === 'title') { seen.clear(); level = runs; sex = Math.random() < .5 ? 'm' : 'f'; name = pick(); if (level >= 3) id = 'ja'; }
-  if (id === 'hello') runs++;
-  if (id === 'intro' && level === 2) id = 'third';
-  node = STORY[id];
-  seen.add(id);
-  $('game').classList.toggle('full', !!node.full);
-  if (node.reroll) { sex = sex === 'm' ? 'f' : 'm'; name = pick(); }
-  $('scene').className = node.scene || '';
-  $('uni').src = node.scene === 'bier' ? 'einhorn_1.png' : 'einhorn_0.png';
-  $('title').hidden = !node.title;
-  $('choices').replaceChildren();
-  $('choices').className = '';
-  page = 0;
-  showPage();
-}
+function say(id, then) { script = SCRIPTS[id]; page = 0; after = then; showPage(); }
 
 function showPage() {
-  const p = pages()[page];
-  $('box').hidden = !p;
-  if (!p) { face = 'neutral'; draw(); return showChoices(); }
-  face = p[0];
-  text = p[1].replaceAll('{name}', name).replaceAll('{typed}', typed);
-  shown = FAST ? text.length : 0;
+  const [who, line] = script[page];
+  $('who').hidden = false;
+  $('who').textContent = who === 'uni' ? 'EINHORN' : 'HENNING';
+  if (who !== 'uni') face = who;
+  text = line; shown = FAST ? text.length : 0;
   $('more').hidden = true;
-  clearInterval(timer);
-  timer = setInterval(type, 32);
-  type();
+  clearInterval(timer); timer = setInterval(type, 32); type();
 }
 
 function type() {
   shown = Math.min(shown + 1, text.length);
-  // Rest unsichtbar mitsetzen, damit der Zeilenumbruch beim Tippen nicht springt
   $('said').textContent = text.slice(0, shown);
-  $('rest').textContent = text.slice(shown);
-  mouth = [1, 2, 1, 0][(shown >> 1) % 4];
-  if (shown >= text.length) {
-    clearInterval(timer);
-    mouth = 0;
-    const last = page === pages().length - 1;
-    $('more').hidden = last && !node.next;
-    if (last && !node.next) showChoices();
+  $('rest').textContent = text.slice(shown);   // Rest unsichtbar, damit der Zeilenumbruch nicht springt
+  mouth = script[page][0] === 'uni' ? 0 : [1, 2, 1, 0][(shown >> 1) % 4];
+  uni.talk = script[page][0] === 'uni' && (shown >> 2) % 2 && shown < text.length;
+  if (shown >= text.length) { clearInterval(timer); mouth = 0; $('more').hidden = false; }
+  drawHead();
+}
+
+function idle() {   // Textbox, wenn niemand spricht
+  $('who').hidden = true; $('more').hidden = true; $('rest').textContent = '';
+  $('said').textContent = mode === 'title' ? '▶ Drück A zum Starten'
+    : mode === 'end' ? 'Danke fürs Spielen! ♥ Drück A für eine neue Runde.'
+    : `Geschenke gefunden: ${found.size}/${GIFTS.length}. Lauf herum und drück A.`;
+}
+
+function pressA() {
+  if (script) {
+    if (shown < text.length) { shown = text.length - 1; type(); }
+    else if (page < script.length - 1) { page++; showPage(); }
+    else { script = null; uni.talk = false; face = 'neutral'; drawHead(); idle(); after && after(); }
+  } else if (mode === 'title') { mode = 'play'; $('title').hidden = true; say('intro'); }
+  else if (mode === 'end') location.reload();
+  else {
+    const t = nearest();
+    if (!t) return;
+    if (!t.gift) return say(t.id);
+    if (found.has(t.id)) return say('schon');
+    found.add(t.id);
+    say(t.id, () => { if (found.size === GIFTS.length) { asleep = false; say('finale', ending); } });
   }
-  // spricht das Einhorn, huepft es im Takt (es hat keinen Mund)
-  $('uni').style.transform = node.scene === 'uni' && mouth ? 'translateY(calc(var(--px)*-2))' : '';
-  draw();
+}
+function ending() {
+  mode = 'end';
+  $('title').innerHTML = 'DANKE!<small>für einen magischen Tag</small>';
+  $('title').hidden = false;
+  say('danke', idle);
 }
 
-function advance() {
-  if (!text || $('box').hidden) return;
-  if (shown < text.length) { shown = text.length - 1; type(); }
-  else if (page < pages().length - 1) { page++; showPage(); }
-  else if (node.next) go(node.next);
+// ───────── BILD ─────────
+function checker(t, a, b) {   // rosa Karomuster wie auf der Einladungsseite, läuft langsam diagonal
+  const o = (t / 250 | 0) % 16;
+  for (let y = -16; y < VIEW_H; y += 8) for (let x = -16; x < VIEW_W; x += 8) {
+    g.fillStyle = ((x + y) / 8 & 1) ? a : b; g.fillRect(x + o, y + o, 8, 8);
+  }
+}
+function frame(t) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(t - (frame.last || t), 50); frame.last = t;
+  if (mode === 'title' || mode === 'end') {
+    checker(t, '#f4bbd0', '#f7c9da');
+    g.drawImage(UNI.bogen, 0, VIEW_H - 44, 160, 44);
+    if (mode === 'title') {   // Einhorn tanzt über den Regenbogen
+      const p = (t / 5000) % 1, k = p < .5 ? p * 2 : 2 - p * 2, x = 53 - 26 + 52 * k, hop = (t / 300 | 0) % 2 * 4;
+      g.save(); g.translate(Math.round(x) + 27, 36 - hop); if (p < .5) g.scale(-1, 1); g.drawImage(UNI.steht, -27, 0); g.restore();
+    } else {                  // Einhorn trinkt, Kopf schaut zu
+      g.drawImage((t / 350 | 0) % 2 ? UNI.trinkt1 : UNI.trinkt2, 22, 52);
+      g.drawImage(headCv, 100, 58 + Math.round(Math.sin(t / 400) * 2), 40, 62);
+    }
+    return;
+  }
+  // laufen
+  if (held && !script) {
+    const s = dt * 0.055, [dx, dy] = { l: [-1, 0], r: [1, 0], u: [0, -1], d: [0, 1] }[held];
+    if (dx) uni.dir = dx;
+    if (!blocked(uni.x + dx * s, uni.y)) uni.x += dx * s;
+    if (!blocked(uni.x, uni.y + dy * s)) uni.y += dy * s;
+    uni.walk += dt;
+  } else uni.walk = 0;
+  const cx = Math.round(Math.max(0, Math.min(MAP_W - VIEW_W, uni.x - VIEW_W / 2)));
+  const cy = Math.round(Math.max(0, Math.min(MAP_H - VIEW_H, uni.y - VIEW_H / 2 - 8)));
+  g.drawImage(bg, -cx, -cy);
+  // alles, was vor- oder hintereinander stehen kann, von hinten nach vorn
+  const list = [];
+  for (const it of THINGS) if (it.img) list.push([it.y + it.h, () => g.drawImage(IMG[it.img], it.x - cx, it.y - cy)]);
+  list.push([60, () => {
+    g.drawImage(headCv, HEAD_POS.x - cx, HEAD_POS.y - cy);
+    if (asleep && !script) for (let i = 0; i < 3; i++) {   // Zzz steigt auf
+      const k = (t / 700 + i / 3) % 1;
+      g.globalAlpha = 1 - k; g.drawImage(IMG.z, HEAD_POS.x + 19 + k * 6 - cx, HEAD_POS.y + 2 - k * 16 - cy); g.globalAlpha = 1;
+    }
+  }]);
+  list.push([uni.y, () => {
+    const bob = ((uni.walk / 130 | 0) % 2) || uni.talk ? 1 : 0;
+    g.save(); g.translate(Math.round(uni.x) - cx, Math.round(uni.y) - cy - bob);
+    if (uni.dir > 0) g.scale(-1, 1);
+    g.drawImage(UNI.klein, -14, -27); g.restore();
+    if (!script && nearest()) g.drawImage(IMG.hinweis, Math.round(uni.x) - cx - 2, Math.round(uni.y) - cy - 37);
+  }]);
+  list.sort((a, b) => a[0] - b[0]).forEach(([, draw]) => draw());
+  // noch nicht gefundene Geschenke funkeln
+  GIFTS.forEach((it, i) => {
+    if (!found.has(it.id) && ((t / 400 | 0) + i) % 3 === 0) g.drawImage(IMG.funkeln, it.x + (i * 7) % it.w - 1 - cx, it.y - 1 - cy);
+  });
 }
 
-function button(label, onclick) {
-  const b = document.createElement('button');
-  b.className = 'box';
-  b.textContent = label;
-  b.onclick = onclick;
-  $('choices').append(b);
+// ───────── STEUERUNG ─────────
+const KEYS = { ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'u', ArrowDown: 'd' };
+addEventListener('keydown', e => {
+  if (KEYS[e.key]) { held = KEYS[e.key]; e.preventDefault(); }
+  else if ([' ', 'Enter', 'a', 'A'].includes(e.key)) { e.preventDefault(); if (!e.repeat) pressA(); }
+});
+addEventListener('keyup', e => { if (KEYS[e.key] === held) held = null; });
+// Steuerkreuz: Richtung aus der Fingerposition, Wischen zwischen den Richtungen geht
+const pad = $('dpad');
+function steer(e) {
+  const r = pad.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2;
+  held = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'l' : 'r') : (dy < 0 ? 'u' : 'd');
 }
+pad.addEventListener('pointerdown', e => { pad.setPointerCapture(e.pointerId); steer(e); e.preventDefault(); });
+pad.addEventListener('pointermove', e => { if (held) steer(e); });
+for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) pad.addEventListener(ev, () => held = null);
+$('a').addEventListener('pointerdown', e => { e.preventDefault(); pressA(); });
+$('box').addEventListener('click', pressA);
+addEventListener('blur', () => held = null);
 
-function showChoices() {
-  if (node.input) {
-    typed = '';
-    $('choices').className = 'grid';   // der letzte Satz bleibt stehen, bis der erste Buchstabe getippt ist
-    for (const ch of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') button(ch, () => {
-      typed += ch;
-      $('said').textContent = 'NAME: ' + typed + '_';
-      if (typed.length === 2) go(node.input);   // der Kopf verliert die Geduld
-    });
-  } else for (const [label, target] of node.choices) if (!node.once || !seen.has(target)) button(label, () => go(target));
-}
+// ───────── SELBSTTEST ─────────
+// Jedes Ding hat einen Text, und jedes Geschenk ist vom Start aus zu Fuß erreichbar (Suche in 2-Pixel-Schritten).
+(function selfTest() {
+  console.assert(!blocked(START.x, START.y), 'Startpunkt liegt in einem Hindernis');
+  const seen = new Set([START.x + ',' + START.y]), todo = [[START.x, START.y]], near = new Set();
+  while (todo.length) {
+    const [x, y] = todo.pop(), n = nearest(x, y - 3);
+    if (n) near.add(n.id);
+    for (const [dx, dy] of [[2, 0], [-2, 0], [0, 2], [0, -2]]) {
+      const k = (x + dx) + ',' + (y + dy);
+      if (!seen.has(k) && !blocked(x + dx, y + dy)) { seen.add(k); todo.push([x + dx, y + dy]); }
+    }
+  }
+  for (const t of THINGS) if (SCRIPTS[t.id]) console.assert(near.has(t.id), `"${t.id}" ist nicht erreichbar`);
+  for (const t of GIFTS) console.assert(SCRIPTS[t.id], `Geschenk "${t.id}" hat keinen Text`);
+  console.assert(GIFTS.length === 7, 'Es sollten sieben Geschenke sein');
+})();
 
-$('box').onclick = $('scene').onclick = advance;
-
-// Selbsttest: jedes Sprungziel muss existieren
-for (const [id, n] of Object.entries(STORY))
-  for (const t of [n.next, n.input, ...(n.choices || []).map(c => c[1])])
-    console.assert(!t || STORY[t] || /^https?:/.test(t), `Knoten "${id}" zeigt auf unbekanntes Ziel "${t}"`);
-
-go('title');
-if (STORY[location.hash.slice(1)]) go(location.hash.slice(1));   // #knoten = Start an beliebiger Stelle (zum Testen)
+idle();
+requestAnimationFrame(frame);
+if (location.search.includes('ende')) { mode = 'play'; $('title').hidden = true; GIFTS.forEach(t => found.add(t.id)); asleep = false; ending(); }
 </script>
 </body>
 </html>
